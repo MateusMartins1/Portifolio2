@@ -1,38 +1,56 @@
+
 import type { ProjectCategory } from "../data/projects";
 
-type FilterCategory = ProjectCategory | "todos";
-    
+type FilterCategory = "todos" | ProjectCategory;
+
 type FilterTrabalhosProps = {
   category: FilterCategory;
   onCategoryChange: (category: FilterCategory) => void;
 };
 
-const categories: { value: FilterCategory; label: string }[] = [
-  { value: "todos", label: "Todos" },
-  { value: "casamentos", label: "Casamentos" },
-  { value: "retratos", label: "Retratos" },
-  { value: "familias", label: "Famílias" },
+const categories: {
+  label: string;
+  value: FilterCategory;
+}[] = [
+  { label: "Todos", value: "todos" },
+  { label: "Retratos", value: "retratos" },
+  { label: "Famílias", value: "familias" },
+  { label: "Casamentos", value: "casamentos" },
 ];
 
-const FilterTrabalhos = ({
+export default function FilterTrabalhos({
   category,
   onCategoryChange,
-}: FilterTrabalhosProps) => {
+}: FilterTrabalhosProps) {
   return (
-    <div className="flex items-center justify-center gap-4">
-      {categories.map(({ value, label }) => (
-        <button 
-          key={value}
-          type="button"
-          aria-pressed={category === value}
-          className={category === value ? "font-bold underline hover:text-[#d39544]" : ""}
-          onClick={() => onCategoryChange(value)}
-        >
-          {label}
-        </button>
-      ))}
-    </div>
-  );
-};
+    <nav
+      aria-label="Filtrar trabalhos"
+      className="flex flex-wrap items-center gap-6"
+    >
+      {categories.map((item) => {
+        const isActive = category === item.value;
 
-export default FilterTrabalhos;
+        return (
+          <button
+            key={item.value}
+            type="button"
+            aria-pressed={isActive}
+            onClick={() => onCategoryChange(item.value)}
+            className={`whitespace-nowrap text-xs transition-colors duration-200 ${
+              isActive
+                ? "text-[#B5532F]"
+                : "text-[#6B6259] hover:text-[#1B1B1A]"
+            }`}
+          >
+            {item.label}
+            {item.value === "todos" && (
+              <span className="ml-1">
+                ({String(8 - 2).padStart(2, "0")})
+              </span>
+            )}
+          </button>
+        );
+      })}
+    </nav>
+  );
+}
