@@ -1,18 +1,18 @@
 
 const Nav = () => {
   return (
-    <div>
-        <div>
-            <h1>Helena Duarte</h1>
+    <div className="flex justify-between items-center px-10 py-">
+        <div className="flex flex-col p-4">
+            <h1 className="text-2xl font-bold">Helena Duarte</h1>
             <p>Fotografia Documental</p>
         </div>
-        <nav>
-            <p>Trabalho</p>
+        <nav className="flex justify-self-start gap-4">
+            <p> Trabalho</p>
             <p>Sobre</p>
             <p>Serviços</p>
             <p>Contato</p>
         </nav>
-        <button>Pedir Orçamento</button>
+        <button className="bg-orange-600 text-white px-4 py-2 ">Pedir Orçamento</button>
     </div>
   )
 }
