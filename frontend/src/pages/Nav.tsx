@@ -1,7 +1,7 @@
 
 const Nav = () => {
   return (
-    <div className="flex justify-between items-center px-10 py-">
+    <div className="flex justify-between items-center px-10  bg-[#F5F1EA]">
         <div className="flex flex-col p-4">
             <h1 className="text-2xl font-bold">Helena Duarte</h1>
             <p>Fotografia Documental</p>
